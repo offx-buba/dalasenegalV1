@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Favoris - Dalal Sénégal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="secodaire.css">
+   
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <!-- Placeholder pour l'image du logo -->
+                <div>
+                 
+                </div>
+                <div class="logo-text">Dalal Sénégal</div>
+            </a>
+            
+            <nav class="desktop-nav">
+                <a href="/code/Principal/logement.html">Logement</a>
+                <a href="/code/Principal/logement.html">Transport</a>
+                <a href="/code/Principal/decouverte.html">Découverte</a>
+                <a href="creecompte.html">S'inscrire</a>
+                <a href="plus.html">Plus</a>
+            </nav>
+            
+            <button class="menu-toggle" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    
+    <div class="container">
+        <h1  style="margin-bottom: 50px;"  class="page-title">Mes Favoris</h1>
+        
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="far fa-heart"></i>
+            </div>
+            <h2>Aucun favoris pour le moment</h2>
+            <p>Vous n'avez pas encore ajouté de restaurants, lieux, logements ou voitures à vos favoris. Explorez notre plateforme pour découvrir des services intéressants.</p>
+            <a href="/code/Principal/decouverte.html" class="explore-btn">Explorer</a>
+        </div>
+    </div>
+    
+   
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Dalal Sénégal</h3>
+                    <p>Votre partenaire de confiance pour découvrir les richesses du Sénégal. Logement, transport et excursions sur mesure.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Nos Services</h3>
+                    <ul>
+                        <li><a href="logement.html">Logement meublé</a></li>
+                        <li><a href="transport.html">Location voiture</a></li>
+                        <li><a href="decouverte.html">Excursions</a></li>
+                        <li><a href="restaurants.html">Restaurants</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@dalal-senegal.com</li>
+                        <li><i class="fas fa-phone"></i> +221 33 123 45 67</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dakar, Sénégal</li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Recevez nos meilleures offres</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Votre email" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Dalal Sénégal. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Script pour le menu mobile (si nécessaire)
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            alert('Menu mobile à implémenter');
+            // Dans une application réelle, on afficherait le menu mobile ici
+        });
+    </script>
+       <!-- Inclure les scripts dans cet ordre -->
+<script src="/global.js"></script>
+</body>
+</html>

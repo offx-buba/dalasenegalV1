@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentification - Dalal Senegal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="identif.css">
+</head>
+<body>
+   
+    <header>
+         <div class="header-container container">
+        <a href="index.html" class="logo">
+            <img src="/image/logodalal.jpg" alt="Logo Dalal Pro">
+           
+        </a>
+            
+            <nav class="desktop-nav">
+                <a href="logement2.html">Logement</a>
+                <a href="transport2.html">Transport</a>
+                <a href="decouverte.html">Découverte</a>
+                <a href="plus.html">Plus</a>
+                
+                <div class="auth-buttons">
+                    <a href="" class="btn-login" onclick="showSection('login')">Connexion</a>
+                    <a href="#" class="btn-signup" onclick="showSection('signup')">S'inscrire</a>
+                </div>
+            </nav>
+            
+            <a href="identification.html" class="mobile-login" aria-label="Connexion" onclick="showSection('login')">
+                <i class="fas fa-circle-user"></i>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Container d'Authentification -->
+    <div class="auth-container">
+        <header class="auth-header">
+            <h1>DalalSenegal</h1>
+            <nav class="nav-auth">
+                <button class="nav-link" onclick="showSection('login')">Connexion</button>
+                <button class="nav-link active" onclick="showSection('signup')">Inscription</button>
+            </nav>
+        </header>
+
+        <main class="auth-main">
+            <!-- SECTION CONNEXION -->
+            <section id="login" class="auth-section">
+                <h2>Connexion à votre compte</h2>
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <input type="email" id="loginEmail" placeholder="Adresse email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="loginPassword" placeholder="Mot de passe" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Se connecter</button>
+                </form>
+                
+                <div class="auth-separator"><span>ou</span></div>
+                <button id="googleLoginBtn" class="btn-google" type="button">
+                    <div class="google-icon"></div>
+                    Connexion avec Google
+                </button>
+
+                <div class="auth-links">
+                    <button class="link-btn" onclick="showSection('signup')" type="button">Créer un compte</button>
+                    <button class="link-btn" onclick="showSection('forgot-password')" type="button">Mot de passe oublié ?</button>
+                </div>
+            </section>
+
+            <!-- SECTION INSCRIPTION -->
+            <section id="signup" class="auth-section active">
+                <h2>Créer votre compte</h2>
+                <form id="signupForm" class="auth-form">
+                    <div class="form-group">
+                        <input type="text" id="firstName" placeholder="Prénom et Nom" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="signupEmail" placeholder="Adresse email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="signupPassword" placeholder="Mot de passe" required>
+                    </div>
+                    <button type="submit" class="btn-primary">S'inscrire</button>
+                </form>
+                
+                <div class="auth-separator"><span>ou</span></div>
+                <button id="googleSignupBtn" class="btn-google" type="button">
+                    <div class="google-icon"></div>
+                    S'inscrire avec Google
+                </button>
+                
+                <div class="auth-links">
+                    <button class="link-btn" onclick="showSection('login')" type="button">Déjà inscrit ? Se connecter</button>
+                </div>
+            </section>
+
+            <!-- SECTION MOT DE PASSE OUBLIÉ -->
+            <section id="forgot-password" class="auth-section">
+                <div id="forgotStep1">
+                    <h2>Réinitialiser votre mot de passe</h2>
+                    <p>Entrez votre adresse email pour recevoir un lien de réinitialisation</p>
+                    <form id="forgotForm" class="auth-form">
+                        <div class="form-group">
+                            <input type="email" id="forgotEmail" placeholder="Adresse email" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Envoyer le lien</button>
+                    </form>
+                    <div class="auth-links">
+                        <button class="link-btn" onclick="showSection('login')" type="button">Retour à la connexion</button>
+                    </div>
+                </div>
+                <div id="forgotStep2" style="display: none;">
+                    <h2>Email envoyé !</h2>
+                    <div class="success-message">
+                        <p>Un lien de réinitialisation a été envoyé à votre adresse email.</p>
+                        <p>Veuillez vérifier votre boîte de réception.</p>
+                    </div>
+                    <div class="auth-links">
+                        <button class="link-btn" onclick="showSection('login')" type="button">Retour à la connexion</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+
+<!-- Dans ton fichier HTML, remplace la partie script à la fin par : -->
+<script src="/global.js"></script>
+<script src="identif.js"></script>
+</body>
+</html>

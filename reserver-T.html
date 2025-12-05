@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation Transport - Dalal Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Raleway:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Principal/style.css">
+   <style>
+    /* COULEURS PRINCIPALES */
+    :root {
+        --vert-principal: #065f45;
+        --jaune-principal: #E1C85C;
+        --vert-clair: #d1fae5;
+        --blanc: #ffffff;
+        --gris-clair: #f8f9fa;
+        --gris-border: #e5e7eb;
+    }
+
+    /* POLICE SPÉCIALE POUR LES TITRES */
+    .special-title {
+        font-family: 'Raleway', sans-serif;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    /* RESET ET BASE */
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: var(--gris-clair);
+        margin: 0;
+        padding: 0;
+    }
+
+    /* TITRE PRINCIPAL */
+    .page-title {
+        text-align: center;
+        color: var(--vert-principal);
+        margin-bottom: 40px;
+        font-size: 3rem;
+        position: relative;
+        padding-bottom: 20px;
+    }
+
+    .page-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background: var(--jaune-principal);
+        border-radius: 2px;
+    }
+
+    /* CONTAINER PRINCIPAL */
+    .reservation-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    /* SECTION TEXTE */
+    .text-section {
+        text-align: center;
+        margin-bottom: 50px;
+        padding: 0 20px;
+    }
+
+    .intro-text {
+        font-size: 1.3rem;
+        line-height: 1.8;
+        color: #444;
+        margin-bottom: 30px;
+    }
+
+    /* FORMULAIRE */
+    .reservation-form {
+        background: var(--blanc);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-title {
+        color: var(--vert-principal);
+        margin-bottom: 35px;
+        font-size: 1.8rem;
+        text-align: center;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: var(--vert-principal);
+        font-size: 1rem;
+    }
+
+    .form-group input, 
+    .form-group select, 
+    .form-group textarea {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid var(--gris-border);
+        border-radius: 8px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: var(--blanc);
+    }
+
+    .form-group input:focus, 
+    .form-group select:focus, 
+    .form-group textarea:focus {
+        outline: none;
+        border-color: var(--vert-principal);
+        box-shadow: 0 0 0 3px rgba(6, 95, 69, 0.1);
+    }
+
+    /* DATES */
+    .date-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    /* PRIX */
+    .price-summary {
+        background: var(--vert-clair);
+        padding: 25px;
+        border-radius: 10px;
+        margin: 35px 0;
+        text-align: center;
+        border: 2px dashed var(--vert-principal);
+    }
+
+    .price-label {
+        font-weight: 600;
+        color: var(--vert-principal);
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .price-amount {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--vert-principal);
+        font-family: 'Raleway', sans-serif;
+    }
+
+    /* BOUTON - TAILLE RÉDUITE POUR RESTER SUR UNE LIGNE */
+    .btn-reserver {
+        background: var(--vert-principal);
+        color: var(--blanc);
+        padding: 16px 25px;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        width: auto;
+        min-width: 280px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-family: 'Raleway', sans-serif;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+    .btn-reserver:hover {
+        background: #054c35;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(6, 95, 69, 0.3);
+    }
+
+    .btn-container {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    /* ICÔNES */
+    .input-with-icon {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--vert-principal);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .date-group {
+            grid-template-columns: 1fr;
+        }
+        
+        .reservation-container {
+            padding: 20px 15px;
+        }
+        
+        .reservation-form {
+            padding: 25px;
+        }
+        
+        .page-title {
+            font-size: 2.2rem;
+        }
+        
+        .price-amount {
+            font-size: 2rem;
+        }
+        
+        .btn-reserver {
+            width: 100%;
+            min-width: auto;
+            font-size: 0.9rem;
+            padding: 14px 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .reservation-container {
+            padding: 15px 10px;
+        }
+        
+        .reservation-form {
+            padding: 20px 15px;
+        }
+        
+        .page-title {
+            font-size: 1.8rem;
+        }
+        
+        .intro-text {
+            font-size: 1.1rem;
+        }
+        
+        .btn-reserver {
+            font-size: 0.85rem;
+            padding: 12px 15px;
+        }
+    }
+</style>
+</head>
+<body>
+   <!-- Header -->
+    <header>
+    <div class="header-container container">
+        <a href="index.html" class="logo">
+            <img src="/image/logodalal.jpg" alt="Logo Dalal Pro">
+           
+        </a>
+        
+        <nav class="desktop-nav">
+            <a href="logement.html">Logement</a>
+            <a href="transport.html">Transport</a>
+            <a href="decouverte.html" class="active">Découverte</a>
+            <a href="/code/Principal/plus.html">Plus</a>
+            
+            <div class="auth-buttons">
+                <a href="/code/IDENTIF/identification.html" class="btn-login">Connexion</a>
+                <a href="/code/IDENTIF/identification.html" class="btn-signup">S'inscrire</a>
+            </div>
+        </nav>
+        
+       
+
+<a href="/code/IDENTIF/identification.html" class="mobile-login" aria-label="Connexion">
+    <i class="fas fa-circle-user"></i>
+</a>
+        
+        <button class="menu-toggle" aria-label="Ouvrir le menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+
+    <main class="main-content">
+        <div class="reservation-container">
+            <h1 class="page-title special-title">RÉSERVER</h1>
+
+            <!-- Section texte -->
+            <div class="text-section">
+                <p class="intro-text">
+                    Complétez vos informations pour finaliser votre réservation
+                </p>
+            </div>
+
+            <!-- Formulaire de réservation -->
+            <form id="reservation-form" class="reservation-form">
+                <h2 class="form-title special-title">CONFIRMATION</h2>
+                
+                <div class="form-grid">
+                    <!-- Dates de réservation -->
+                    <div class="form-group full-width">
+                        <label>Dates de location</label>
+                        <div class="date-group">
+                            <div class="input-with-icon">
+                                <input type="date" id="date-debut" required>
+                                <i class="fas fa-calendar-alt input-icon"></i>
+                            </div>
+                            <div class="input-with-icon">
+                                <input type="date" id="date-fin" required>
+                                <i class="fas fa-calendar-alt input-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lieu de retour -->
+                    <div class="form-group full-width">
+                        <label for="lieu-retour">Lieu de restitution</label>
+                        <input type="text" id="lieu-retour" placeholder="Où souhaitez-vous rendre le véhicule ?" required>
+                    </div>
+
+                    <!-- Informations personnelles -->
+                    <div class="form-group">
+                        <label for="nom">Nom complet</label>
+                        <input type="text" id="nom" placeholder="Votre nom et prénom" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telephone">Téléphone</label>
+                        <input type="tel" id="telephone" placeholder="77 000 00 00" required>
+                    </div>
+                </div>
+
+                <!-- Prix total -->
+                <div class="price-summary">
+                    <span class="price-label">Total à payer</span>
+                    <div id="prix-total" class="price-amount">0 FCFA</div>
+                </div>
+
+                <!-- Bouton de réservation -->
+                <div class="btn-container">
+                    <button type="submit" class="btn-reserver">
+                        <i class="fas fa-check-circle"></i>
+                        FINALISER LA RÉSERVATION
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Script du Menu Burger -->
+    <script>
+        // Menu Burger Script
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const desktopNav = document.querySelector('.desktop-nav');
+            const body = document.body;
+            
+            // Créer l'overlay
+            const overlay = document.createElement('div');
+            overlay.className = 'menu-overlay';
+            document.body.appendChild(overlay);
+            
+            // Styles pour l'overlay et menu mobile
+            const overlayStyles = `
+                .menu-overlay {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.5);
+                    opacity: 0;
+                    visibility: hidden;
+                    transition: all 0.3s ease;
+                    z-index: 998;
+                }
+                
+                .menu-overlay.active {
+                    opacity: 1;
+                    visibility: visible;
+                }
+                
+                @media (max-width: 768px) {
+                    .desktop-nav {
+                        position: fixed;
+                        top: 0;
+                        right: -100%;
+                        width: 280px;
+                        height: 100vh;
+                        background: var(--blanc);
+                        flex-direction: column;
+                        padding: 80px 30px 30px;
+                        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                        transition: right 0.3s ease;
+                        z-index: 999;
+                        overflow-y: auto;
+                    }
+                    
+                    .desktop-nav.active {
+                        right: 0;
+                    }
+                    
+                    .desktop-nav a {
+                        margin: 0 0 20px 0;
+                        padding: 12px 0;
+                        border-bottom: 1px solid var(--gris-border);
+                        width: 100%;
+                        text-align: left;
+                        font-size: 1.1rem;
+                    }
+                    
+                    .auth-buttons {
+                        flex-direction: column;
+                        gap: 15px;
+                        margin-top: 20px;
+                    }
+                    
+                    .btn-login, .btn-signup {
+                        width: 100%;
+                        text-align: center;
+                        padding: 12px;
+                    }
+                    
+                    .menu-toggle {
+                        display: block;
+                        z-index: 1000;
+                    }
+                    
+                    .menu-toggle.active i::before {
+                        content: "\\f00d";
+                    }
+                }
+                
+                @media (max-width: 480px) {
+                    .desktop-nav {
+                        width: 100%;
+                    }
+                }
+            `;
+            
+            // Ajouter les styles
+            const styleSheet = document.createElement('style');
+            styleSheet.textContent = overlayStyles;
+            document.head.appendChild(styleSheet);
+            
+            // Fonction pour ouvrir/fermer le menu
+            function toggleMenu() {
+                desktopNav.classList.toggle('active');
+                overlay.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+                body.style.overflow = desktopNav.classList.contains('active') ? 'hidden' : '';
+            }
+            
+            // Événements
+            menuToggle.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', toggleMenu);
+            
+            // Fermer le menu quand on clique sur un lien
+            desktopNav.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    toggleMenu();
+                }
+            });
+            
+            // Fermer le menu avec la touche Échap
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && desktopNav.classList.contains('active')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Script de réservation - MODIFICATIONS CORRIGÉES
+        const urlParams = new URLSearchParams(window.location.search);
+        const transportId = urlParams.get('id');
+        
+        const transports = {
+            1: { titre: "TOYOTA CORROLLA 2023", prix: 25000 },
+            2: { titre: "HYUNDAI SONATA SPORT", prix: 19000 },
+            3: { titre: "MERCEDES", prix: 23000 },
+            4: { titre: "GRAND TRANSPORT", prix: 190000 },
+            5: { titre: "Honda Civic 2023", prix: 13000 },
+            6: { titre: "TRANSPORT GROUPE", prix: 120000 },
+            7: { titre: "BMW", prix: 55000 },
+            8: { titre: "TOYOTA YARIS", prix: 18000 }
+        };
+
+        let prixParJour = 0;
+        let nombreJours = 1;
+        let prixTotal = 0;
+
+        // Fonction pour calculer le prix total
+        function calculerPrixTotal() {
+            const dateDebut = new Date(document.getElementById('date-debut').value);
+            const dateFin = new Date(document.getElementById('date-fin').value);
+            
+            if (dateDebut && dateFin && dateFin > dateDebut) {
+                const diffTime = Math.abs(dateFin - dateDebut);
+                nombreJours = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) || 1;
+            } else {
+                nombreJours = 1;
+            }
+            
+            prixTotal = prixParJour * nombreJours;
+            document.getElementById('prix-total').textContent = prixTotal.toLocaleString() + ' FCFA';
+            
+            return { nombreJours, prixTotal };
+        }
+
+        // Gérer la soumission du formulaire
+        document.getElementById('reservation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const dateDebut = document.getElementById('date-debut').value;
+            const dateFin = document.getElementById('date-fin').value;
+            const nom = document.getElementById('nom').value;
+            const telephone = document.getElementById('telephone').value;
+            const lieuRetour = document.getElementById('lieu-retour').value;
+            
+            if (dateDebut && dateFin && nom && telephone && lieuRetour) {
+                // Recalculer pour être sûr d'avoir les bonnes valeurs
+                const calcul = calculerPrixTotal();
+                
+                // Construction de l'URL de redirection
+                const urlRedirection = `../PAGESECONDAIRE/paiement.html?id=${transportId}&debut=${dateDebut}&fin=${dateFin}&jours=${calcul.nombreJours}&total=${calcul.prixTotal}`;
+                
+                // Redirection vers la page de paiement
+                window.location.href = urlRedirection;
+            } else {
+                alert('Veuillez compléter tous les champs obligatoires.');
+            }
+        });
+
+        // Écouter les changements de dates pour recalculer le prix
+        document.getElementById('date-debut').addEventListener('change', calculerPrixTotal);
+        document.getElementById('date-fin').addEventListener('change', calculerPrixTotal);
+
+        // Définir la date minimale à aujourd'hui
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date-debut').min = today;
+        document.getElementById('date-fin').min = today;
+
+        // Initialiser le prix au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            // Définir le prix par jour selon le véhicule sélectionné
+            const transport = transports[transportId];
+            if (transport) {
+                prixParJour = transport.prix;
+                calculerPrixTotal();
+                
+                // Mettre à jour le titre avec le nom du véhicule
+                document.title = `Réservation - ${transport.titre} | Dalal Pro`;
+            }
+        });
+
+        
+    </script>
+    <script src="global.js"></script>
+</body>
+</html>

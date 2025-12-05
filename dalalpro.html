@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dalal Sénégal - Publication de biens</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="dalalpro.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container container">
+            <a href="index.html" class="logo">
+                <img src="/image/logodalal.jpg" alt="Logo Dalal Pro" onerror="this.style.display='none'">
+            </a>
+            
+            <nav class="desktop-nav">
+                <a href="logement.html">Logement</a>
+                <a href="transport.html">Transport</a>
+                <a href="decouverte.html" class="active">Découverte</a>
+                <a href="plus.html">Plus</a>
+                
+                <div class="auth-buttons">
+                    <a href="identification.html" class="btn-login">Connexion</a>
+                    <a href="identification.html" class="btn-signup">S'inscrire</a>
+                </div>
+            </nav>
+            
+            <a href="identification.html" class="mobile-login" aria-label="Connexion">
+                <i class="fas fa-circle-user"></i>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Ouvrir le menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile nav -->
+    <nav class="mobile-nav">
+        <button class="close-menu" aria-label="Fermer le menu"><i class="fas fa-times"></i></button>
+        <ul>
+            <li><a href="logement.html">Logement</a></li>
+            <li><a href="transport.html">Transport</a></li>
+            <li><a href="decouverte.html" class="active">Découverte</a></li>
+            <li><a href="plus.html">Plus</a></li>
+            <li><a href="identification.html">Connexion</a></li>
+            <li><a href="identification.html">S'inscrire</a></li>
+        </ul>
+    </nav>
+
+    <!-- SECTION ACCUEIL -->
+    <section id="home" class="section active">
+        <div class="welcome-text">
+            <h2>Bienvenue sur Dalal Sénégal</h2>
+            <p>Publiez vos biens en toute simplicité</p>
+        </div>
+        <div class="buttons-container">
+            <button class="btn btn-primary" id="auto-btn">
+                <i class="fas fa-car btn-icon"></i>
+                <span>Location Auto</span>
+            </button>
+            <button class="btn btn-primary" id="immo-btn">
+                <i class="fas fa-home btn-icon"></i>
+                <span>Location Immobilière</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- FORMULAIRE AUTO -->
+    <section id="auto-form" class="section">
+        <div class="form-header">
+            <button type="button" class="btn-back" id="back-auto">
+                <i class="fas fa-arrow-left"></i> Retour
+            </button>
+            <h2>Publication Véhicule</h2>
+            <p>Remplissez les informations sur votre véhicule</p>
+        </div>
+        
+        <form id="auto-form-content">
+            <div class="form-group">
+                <label for="titre-auto" class="form-label">Titre de l'annonce</label>
+                <input type="text" id="titre-auto" name="titre-auto" class="form-input" placeholder="Ex: Belle voiture à Dakar" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="marque-auto" class="form-label">Marque</label>
+                    <input type="text" id="marque-auto" name="marque-auto" class="form-input" placeholder="Ex: Toyota" required>
+                </div>
+                <div class="form-group">
+                    <label for="modele-auto" class="form-label">Modèle</label>
+                    <input type="text" id="modele-auto" name="modele-auto" class="form-input" placeholder="Ex: Corolla" required>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="boite-auto" class="form-label">Boîte</label>
+                    <select id="boite-auto" name="boite-auto" class="form-select" required>
+                        <option value="manuelle">Manuelle</option>
+                        <option value="automatique">Automatique</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="carburant-auto" class="form-label">Carburant</label>
+                    <select id="carburant-auto" name="carburant-auto" class="form-select" required>
+                        <option value="essence">Essence</option>
+                        <option value="diesel">Diesel</option>
+                        <option value="hybride">Hybride</option>
+                        <option value="electrique">Électrique</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="kilometrage-auto" class="form-label">Kilométrage</label>
+                    <input type="number" id="kilometrage-auto" name="kilometrage-auto" class="form-input" placeholder="Ex: 120000" required>
+                </div>
+                <div class="form-group">
+                    <label for="prix-auto" class="form-label">Prix par jour (FCFA)</label>
+                    <input type="number" id="prix-auto" name="prix-auto" class="form-input" placeholder="Ex: 15000" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="region-auto" class="form-label">Région</label>
+                <select id="region-auto" name="region-auto" class="form-select" required>
+                    <option value="">Sélectionnez</option>
+                    <option value="dakar">Dakar</option>
+                    <option value="thies">Thiès</option>
+                    <option value="saint-louis">Saint-Louis</option>
+                    <option value="kaolack">Kaolack</option>
+                    <option value="ziguinchor">Ziguinchor</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="clim-auto" name="clim-auto">
+                    <label for="clim-auto">Climatisation</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Photos du véhicule</label>
+                <div class="upload-area" id="upload-auto-area">
+                    <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <div class="upload-text">Cliquez ou glissez-déposez vos photos</div>
+                    <div class="upload-hint">Formats acceptés: JPG, PNG (max 5MB)</div>
+                    <input type="file" id="photos-auto" class="file-input" accept="image/*" multiple>
+                </div>
+                <div class="preview-container" id="preview-auto-container"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="description-auto" class="form-label">Description</label>
+                <textarea id="description-auto" name="description-auto" class="form-textarea" placeholder="Décrivez votre véhicule..." required></textarea>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-submit">
+                    <i class="fas fa-paper-plane"></i> Publier l'annonce
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- FORMULAIRE IMMOBILIER -->
+    <section id="immo-form" class="section">
+        <div class="form-header">
+            <button type="button" class="btn-back" id="back-immo">
+                <i class="fas fa-arrow-left"></i> Retour
+            </button>
+            <h2>Publication Immobilière</h2>
+            <p>Remplissez les informations sur votre bien</p>
+        </div>
+        
+        <form id="immo-form-content">
+            <div class="form-group">
+                <label for="titre-immo" class="form-label">Titre de l'annonce</label>
+                <input type="text" id="titre-immo" name="titre-immo" class="form-input" placeholder="Ex: Bel appartement à Dakar" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="type-bien" class="form-label">Type de bien</label>
+                    <select id="type-bien" name="type-bien" class="form-select" required>
+                        <option value="">Sélectionnez</option>
+                        <option value="appartement">Appartement</option>
+                        <option value="maison">Maison</option>
+                        <option value="villa">Villa</option>
+                        <option value="studio">Studio</option>
+                        <option value="chambre">Chambre</option>
+                        <option value="bureau">Bureau</option>
+                        <option value="commerce">Local commercial</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="region-immo" class="form-label">Région</label>
+                    <select id="region-immo" name="region-immo" class="form-select" required>
+                        <option value="">Sélectionnez</option>
+                        <option value="dakar">Dakar</option>
+                        <option value="thies">Thiès</option>
+                        <option value="saint-louis">Saint-Louis</option>
+                        <option value="kaolack">Kaolack</option>
+                        <option value="ziguinchor">Ziguinchor</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="adresse" class="form-label">Adresse</label>
+                <input type="text" id="adresse" name="adresse" class="form-input" placeholder="Ex: Rue 10, Ouest Foire" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="prix-immo" class="form-label">Prix par mois (FCFA)</label>
+                    <input type="number" id="prix-immo" name="prix-immo" class="form-input" placeholder="Ex: 150000" required>
+                </div>
+                <div class="form-group">
+                    <label for="surface" class="form-label">Surface (m²)</label>
+                    <input type="number" id="surface" name="surface" class="form-input" placeholder="Ex: 80" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Photos du bien</label>
+                <div class="upload-area" id="upload-immo-area">
+                    <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <div class="upload-text">Cliquez ou glissez-déposez vos photos</div>
+                    <div class="upload-hint">Formats acceptés: JPG, PNG (max 5MB)</div>
+                    <input type="file" id="photos-immo" class="file-input" accept="image/*" multiple>
+                </div>
+                <div class="preview-container" id="preview-immo-container"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="description-immo" class="form-label">Description</label>
+                <textarea id="description-immo" name="description-immo" class="form-textarea" placeholder="Décrivez votre bien..." required></textarea>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-submit">
+                    <i class="fas fa-paper-plane"></i> Publier l'annonce
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- CONFIRMATION -->
+    <section id="confirmation" class="section">
+        <div class="confirmation-content">
+            <div class="confirmation-icon"><i class="fas fa-check-circle"></i></div>
+            <h2 class="confirmation-title">Publication réussie ✅</h2>
+            <p class="confirmation-text">Votre annonce est maintenant visible par les utilisateurs.</p>
+            <button class="btn btn-primary" id="back-to-home">
+                <i class="fas fa-home"></i> Retour à l'accueil
+            </button>
+        </div>
+    </section>
+
+    <!-- JS principal -->
+    <script type="module" src="dalalpro.js"></script>
+     <script type="module" src="/global.js"></script>
+    
+</body>
+</html>
